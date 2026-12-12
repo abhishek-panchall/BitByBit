@@ -1,0 +1,11 @@
+services:
+  bitbybit:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    volumes:
+      - bitbybit_data:/app/data
+volumes:
+  bitbybit_data:
