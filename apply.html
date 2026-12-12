@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Apply to a BitByBit engineering learning program."
+    >
+
+    <title>Apply — BitByBit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+
+<body>
+
+
+<header class="nav">
+
+    <a class="brand" href="index.html">
+
+        <span class="brand-mark">
+            B
+        </span>
+
+        <span>
+
+            <strong>
+                BIT<span>BY</span>BIT
+            </strong>
+
+            <small>
+                FROM BITS TO BREAKTHROUGHS
+            </small>
+
+        </span>
+
+    </a>
+
+
+    <button
+        class="menu-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="programs.html">
+            Programs
+        </a>
+
+        <a href="index.html#projects">
+            Projects
+        </a>
+
+        <a href="index.html#process">
+            How It Works
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="verify.html">
+            Verify Certificate
+        </a>
+
+        <a
+            class="nav-cta active"
+            href="apply.html"
+        >
+            Apply Now
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+
+<section class="page-hero compact">
+
+    <div class="breadcrumb">
+
+        <a href="index.html">
+            BITBYBIT
+        </a>
+
+        / APPLY
+
+    </div>
+
+
+    <div class="eyebrow">
+        PROGRAM APPLICATION
+    </div>
+
+
+    <h1>
+        Let's build
+        <em>something.</em>
+    </h1>
+
+
+    <p>
+        Submit your interest. This form is a front-end
+        prototype; connect it to a secure backend before
+        accepting real student data.
+    </p>
+
+</section>
+
+
+<section class="apply-layout">
+
+
+<form
+    class="application-form reveal"
+    id="applicationForm"
+>
+
+
+    <h2>
+        Student details
+    </h2>
+
+
+    <div class="form-row">
+
+
+        <label>
+
+            Full name
+
+            <input
+                required
+                name="name"
+                placeholder="Your full name"
+            >
+
+        </label>
+
+
+        <label>
+
+            Email
+
+            <input
+                required
+                type="email"
+                name="email"
+                placeholder="you@example.com"
+            >
+
+        </label>
+
+    </div>
+
+
+    <div class="form-row">
+
+
+        <label>
+
+            Phone
+
+            <input
+                required
+                name="phone"
+                placeholder="+91 XXXXX XXXXX"
+            >
+
+        </label>
+
+
+        <label>
+
+            College / University
+
+            <input
+                required
+                name="college"
+                placeholder="Institution name"
+            >
+
+        </label>
+
+    </div>
+
+
+    <div class="form-row">
+
+
+        <label>
+
+            Branch / Degree
+
+            <input
+                required
+                name="branch"
+                placeholder="e.g. ECE / ETE / CSE"
+            >
+
+        </label>
+
+
+        <label>
+
+            Year / Semester
+
+            <input
+                required
+                name="year"
+                placeholder="e.g. Final year"
+            >
+
+        </label>
+
+    </div>
+
+
+    <label>
+
+        Program
+
+        <select
+            required
+            name="program"
+            id="program"
+        >
+
+            <option value="">
+                Select a program
+            </option>
+
+            <option value="Embedded Systems">
+                Embedded Systems
+            </option>
+
+            <option value="VLSI & FPGA">
+                VLSI & FPGA
+            </option>
+
+            <option value="IoT">
+                IoT
+            </option>
+
+            <option value="Software Development">
+                Software Development
+            </option>
+
+        </select>
+
+    </label>
+
+
+    <label>
+
+        What do you want to build or learn?
+
+        <textarea
+            required
+            name="goal"
+            rows="5"
+            placeholder="Tell us briefly about your interest..."
+        ></textarea>
+
+    </label>
+
+
+    <label class="check">
+
+        <input
+            required
+            type="checkbox"
+            name="agreement"
+        >
+
+        <span>
+            I understand that submitting an application
+            does not guarantee admission.
+        </span>
+
+    </label>
+
+
+    <button
+        class="btn primary"
+        type="submit"
+    >
+
+        Submit application
+        <span>→</span>
+
+    </button>
+
+
+    <p
+        class="form-note"
+        id="applicationResult"
+        aria-live="polite"
+    ></p>
+
+
+</form>
+
+
+<aside class="apply-side reveal">
+
+
+    <div class="eyebrow">
+        BEFORE YOU APPLY
+    </div>
+
+
+    <h2>
+        What happens next?
+    </h2>
+
+
+    <div class="apply-step">
+
+        <b>01</b>
+
+        <span>
+            We review your interest and selected program.
+        </span>
+
+    </div>
+
+
+    <div class="apply-step">
+
+        <b>02</b>
+
+        <span>
+            We share the actual program structure,
+            requirements and fee before enrollment.
+        </span>
+
+    </div>
+
+
+    <div class="apply-step">
+
+        <b>03</b>
+
+        <span>
+            You decide whether to proceed. No certificate
+            is promised in exchange for payment.
+        </span>
+
+    </div>
+
+
+    <div class="apply-step">
+
+        <b>04</b>
+
+        <span>
+            Accepted students follow the documented
+            learning and project requirements.
+        </span>
+
+    </div>
+
+
+    <p class="program-note">
+
+        Do not enter passwords, government IDs or banking
+        details into this prototype.
+
+    </p>
+
+
+</aside>
+
+
+</section>
+
+</main>
+
+
+<footer>
+
+
+<div class="footer-brand">
+
+    <div class="brand">
+
+        <span class="brand-mark">
+            B
+        </span>
+
+        <span>
+
+            <strong>
+                BIT<span>BY</span>BIT
+            </strong>
+
+            <small>
+                FROM BITS TO BREAKTHROUGHS
+            </small>
+
+        </span>
+
+    </div>
+
+
+    <p>
+        Engineering learning built around projects,
+        mentorship and evidence of skill.
+    </p>
+
+</div>
+
+
+<div class="footer-links">
+
+    <b>Explore</b>
+
+    <a href="programs.html">
+        Programs
+    </a>
+
+    <a href="index.html#projects">
+        Projects
+    </a>
+
+    <a href="index.html#process">
+        How It Works
+    </a>
+
+</div>
+
+
+<div class="footer-links">
+
+    <b>Company</b>
+
+    <a href="about.html">
+        About
+    </a>
+
+    <a href="verify.html">
+        Verify Certificate
+    </a>
+
+    <a href="apply.html">
+        Apply
+    </a>
+
+    <a href="policies.html">
+        Policies
+    </a>
+
+</div>
+
+
+<div class="footer-bottom">
+
+    <span>
+        ©
+        <span id="year"></span>
+        BitByBit. All rights reserved.
+    </span>
+
+    <span>
+        Built bit by bit.
+    </span>
+
+</div>
+
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

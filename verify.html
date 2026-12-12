@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Verify BitByBit certificates."
+    >
+
+    <title>Certificate Verification — BitByBit</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+
+<body>
+
+
+<header class="nav">
+
+    <a class="brand" href="index.html">
+
+        <span class="brand-mark">B</span>
+
+        <span>
+
+            <strong>
+                BIT<span>BY</span>BIT
+            </strong>
+
+            <small>
+                FROM BITS TO BREAKTHROUGHS
+            </small>
+
+        </span>
+
+    </a>
+
+
+    <button
+        class="menu-btn"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+    >
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+    </button>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            Home
+        </a>
+
+        <a href="programs.html">
+            Programs
+        </a>
+
+        <a href="index.html#projects">
+            Projects
+        </a>
+
+        <a href="index.html#process">
+            How It Works
+        </a>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a
+            class="active"
+            href="verify.html"
+        >
+            Verify Certificate
+        </a>
+
+        <a
+            class="nav-cta"
+            href="apply.html"
+        >
+            Apply Now
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main>
+
+
+<section class="page-hero compact">
+
+    <div class="breadcrumb">
+
+        <a href="index.html">
+            BITBYBIT
+        </a>
+
+        / VERIFY
+
+    </div>
+
+
+    <div class="eyebrow">
+        PUBLIC VERIFICATION
+    </div>
+
+
+    <h1>
+        Verify the
+        <em>record.</em>
+    </h1>
+
+
+    <p>
+        Enter a certificate ID. The production version will
+        check a secure certificate database.
+    </p>
+
+</section>
+
+
+<section class="verify-page">
+
+
+    <div class="verify-large reveal">
+
+        <div class="verify-symbol">
+            ✓
+        </div>
+
+
+        <h2>
+            Certificate verification
+        </h2>
+
+
+        <p>
+            Enter the unique certificate ID printed on the
+            certificate.
+        </p>
+
+
+        <form
+            id="verifyPageForm"
+            class="verify-form"
+        >
+
+            <input
+                id="certificateId"
+                name="certificateId"
+                placeholder="BBB-2026-0001"
+                autocomplete="off"
+                required
+            >
+
+
+            <button
+                class="btn primary"
+                type="submit"
+            >
+                Verify certificate
+                <span>→</span>
+            </button>
+
+        </form>
+
+
+        <div
+            id="verificationResult"
+            class="verification-result"
+            aria-live="polite"
+        ></div>
+
+    </div>
+
+
+    <div class="verify-features">
+
+        <div class="reveal">
+
+            <b>01</b>
+
+            <h3>
+                Unique ID
+            </h3>
+
+            <p>
+                Each certificate should have a unique
+                identifier.
+            </p>
+
+        </div>
+
+
+        <div class="reveal">
+
+            <b>02</b>
+
+            <h3>
+                QR ready
+            </h3>
+
+            <p>
+                QR codes can point directly to this
+                verification page.
+            </p>
+
+        </div>
+
+
+        <div class="reveal">
+
+            <b>03</b>
+
+            <h3>
+                Secure database
+            </h3>
+
+            <p>
+                Production verification should use a
+                server-side database.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <p class="program-note">
+
+        Prototype only. No real certificates should be
+        represented as verifiable until the live verification
+        database is implemented.
+
+    </p>
+
+</section>
+
+</main>
+
+
+<footer>
+
+    <div class="footer-brand">
+
+        <div class="brand">
+
+            <span class="brand-mark">
+                B
+            </span>
+
+            <span>
+
+                <strong>
+                    BIT<span>BY</span>BIT
+                </strong>
+
+                <small>
+                    FROM BITS TO BREAKTHROUGHS
+                </small>
+
+            </span>
+
+        </div>
+
+
+        <p>
+            Engineering learning built around projects,
+            mentorship and evidence of skill.
+        </p>
+
+    </div>
+
+
+    <div class="footer-links">
+
+        <b>Explore</b>
+
+        <a href="programs.html">
+            Programs
+        </a>
+
+        <a href="index.html#projects">
+            Projects
+        </a>
+
+        <a href="index.html#process">
+            How It Works
+        </a>
+
+    </div>
+
+
+    <div class="footer-links">
+
+        <b>Company</b>
+
+        <a href="about.html">
+            About
+        </a>
+
+        <a href="verify.html">
+            Verify Certificate
+        </a>
+
+        <a href="apply.html">
+            Apply
+        </a>
+
+        <a href="policies.html">
+            Policies
+        </a>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        <span>
+            ©
+            <span id="year"></span>
+            BitByBit. All rights reserved.
+        </span>
+
+        <span>
+            Built bit by bit.
+        </span>
+
+    </div>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+
+</html>

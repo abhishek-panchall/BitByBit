@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="About BitByBit — practical engineering learning built around projects, mentorship and evidence of skill."
+    >
+
+    <title>About | BITBYBIT</title>
+
+    <link rel="stylesheet" href="/styles.css">
+
+
+    <style>
+
+        /* =====================================================
+           ABOUT PAGE
+        ===================================================== */
+
+        .about-page {
+
+            min-height: 100vh;
+
+            padding:
+                150px
+                7%
+                100px;
+
+        }
+
+
+        .about-container {
+
+            max-width: 1250px;
+
+            margin: 0 auto;
+
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .about-hero {
+
+            max-width: 900px;
+
+            margin-bottom: 70px;
+
+        }
+
+
+        .about-eyebrow {
+
+            color: #19d9ff;
+
+            font-size: 13px;
+
+            font-weight: 700;
+
+            letter-spacing: 3px;
+
+            text-transform: uppercase;
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .about-hero h1 {
+
+            margin: 0 0 25px;
+
+            color: #f5f7fb;
+
+            font-size:
+                clamp(
+                    50px,
+                    7vw,
+                    88px
+                );
+
+            line-height: .95;
+
+        }
+
+
+        .about-hero h1 span {
+
+            color:
+                #19d9ff;
+
+        }
+
+
+        .about-hero p {
+
+            max-width: 800px;
+
+            margin: 0;
+
+            color: #929daf;
+
+            font-size: 20px;
+
+            line-height: 1.75;
+
+        }
+
+
+        /* =====================================================
+           GRID
+        ===================================================== */
+
+        .about-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                1.15fr
+                .85fr;
+
+            gap: 24px;
+
+        }
+
+
+        /* =====================================================
+           CARD
+        ===================================================== */
+
+        .about-card {
+
+            padding: 38px;
+
+            border:
+                1px solid
+                rgba(255,255,255,.1);
+
+            border-radius: 22px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255,255,255,.035),
+                    rgba(255,255,255,.012)
+                );
+
+        }
+
+
+        .about-card h2 {
+
+            margin:
+                0 0 20px;
+
+            color:
+                #f5f7fb;
+
+            font-size:
+                34px;
+
+        }
+
+
+        .about-card p {
+
+            color:
+                #929daf;
+
+            font-size:
+                17px;
+
+            line-height:
+                1.8;
+
+        }
+
+
+        /* =====================================================
+           PRINCIPLES
+        ===================================================== */
+
+        .principles {
+
+            display: grid;
+
+            grid-template-columns:
+                1fr
+                1fr;
+
+            margin-top: 30px;
+
+        }
+
+
+        .principle {
+
+            padding:
+                18px
+                10px
+                18px
+                0;
+
+            border-top:
+                1px solid
+                rgba(255,255,255,.08);
+
+        }
+
+
+        .principle b {
+
+            color:
+                #19d9ff;
+
+            margin-right:
+                12px;
+
+        }
+
+
+        .principle span {
+
+            color:
+                #c4ccd8;
+
+        }
+
+
+        /* =====================================================
+           TERMINAL
+        ===================================================== */
+
+        .terminal {
+
+            background:
+                #070b11;
+
+        }
+
+
+        .terminal-head {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 7px;
+
+            padding-bottom: 18px;
+
+            border-bottom:
+                1px solid
+                rgba(255,255,255,.08);
+
+            color:
+                #687486;
+
+        }
+
+
+        .terminal-head i {
+
+            width: 9px;
+
+            height: 9px;
+
+            border-radius: 50%;
+
+            background:
+                #384252;
+
+        }
+
+
+        .terminal pre {
+
+            margin-top: 30px;
+
+            white-space:
+                pre-wrap;
+
+            font-family:
+                "Courier New",
+                monospace;
+
+            font-size:
+                16px;
+
+            line-height:
+                2;
+
+            color:
+                #d7deea;
+
+        }
+
+
+        .cyan {
+            color: #19d9ff;
+        }
+
+
+        .violet {
+            color: #a889ff;
+        }
+
+
+        .blue {
+            color: #63a4ff;
+        }
+
+
+        .orange {
+            color: #ff9f2f;
+        }
+
+
+        .green {
+            color: #27e0aa;
+        }
+
+
+        .muted {
+            color: #526073;
+        }
+
+
+        /* =====================================================
+           CTA
+        ===================================================== */
+
+        .about-button {
+
+            display: inline-flex;
+
+            margin-top: 25px;
+
+            padding:
+                14px
+                23px;
+
+            border:
+                1px solid
+                #19d9ff;
+
+            border-radius:
+                30px;
+
+            color:
+                #19d9ff;
+
+            text-decoration:
+                none;
+
+            font-weight:
+                700;
+
+        }
+
+
+        .about-button:hover {
+
+            background:
+                #19d9ff;
+
+            color:
+                #061018;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 850px) {
+
+            .about-page {
+
+                padding:
+                    120px
+                    5%
+                    70px;
+
+            }
+
+
+            .about-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .principles {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .about-card {
+
+                padding:
+                    27px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <main class="about-page">
+
+        <div class="about-container">
+
+
+            <!-- HERO -->
+
+            <section class="about-hero">
+
+                <div class="about-eyebrow">
+
+                    ABOUT BITBYBIT
+
+                </div>
+
+
+                <h1>
+
+                    Learn the skill.
+
+                    <br>
+
+                    <span>
+                        Build the evidence.
+                    </span>
+
+                </h1>
+
+
+                <p>
+
+                    BitByBit is being built around
+                    practical engineering education:
+                    structured learning, guided projects,
+                    mentor feedback, evaluation and
+                    verifiable records.
+
+                </p>
+
+            </section>
+
+
+            <!-- CONTENT -->
+
+            <section class="about-grid">
+
+
+                <!-- LEFT -->
+
+                <article class="about-card">
+
+                    <div class="about-eyebrow">
+
+                        WHY BITBYBIT
+
+                    </div>
+
+
+                    <h2>
+
+                        Don't just collect certificates.
+
+                    </h2>
+
+
+                    <p>
+
+                        The goal is simple:
+
+                        help learners move from
+                        understanding concepts to
+                        actually building and explaining
+                        engineering work.
+
+                    </p>
+
+
+                    <p>
+
+                        Every program follows a practical
+                        path:
+
+                        learn, build, test, document
+                        and demonstrate.
+
+                    </p>
+
+
+                    <div class="principles">
+
+
+                        <div class="principle">
+
+                            <b>01</b>
+
+                            <span>
+                                Learning before certification
+                            </span>
+
+                        </div>
+
+
+                        <div class="principle">
+
+                            <b>02</b>
+
+                            <span>
+                                Projects over passive watching
+                            </span>
+
+                        </div>
+
+
+                        <div class="principle">
+
+                            <b>03</b>
+
+                            <span>
+                                Transparent program requirements
+                            </span>
+
+                        </div>
+
+
+                        <div class="principle">
+
+                            <b>04</b>
+
+                            <span>
+                                No misleading approval claims
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <a
+                        class="about-button"
+                        href="/programs.html"
+                    >
+
+                        Explore Programs →
+
+                    </a>
+
+                </article>
+
+
+                <!-- RIGHT -->
+
+                <article
+                    class="about-card terminal"
+                >
+
+                    <div class="terminal-head">
+
+                        <i></i>
+                        <i></i>
+                        <i></i>
+
+                        <span>
+                            bitbybit/build
+                        </span>
+
+                    </div>
+
+
+<pre><span class="muted">// the BitByBit mindset</span>
+
+<span class="cyan">learn</span>();
+<span class="violet">build</span>();
+<span class="blue">test</span>();
+<span class="orange">document</span>();
+<span class="green">demonstrate</span>();
+
+<span class="muted">// then earn the record</span>
+
+<span class="cyan">if</span> (requirementsComplete) {
+
+    issueCompletionRecord();
+
+}</pre>
+
+                </article>
+
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <script src="/script.js"></script>
+
+</body>
+
+</html>

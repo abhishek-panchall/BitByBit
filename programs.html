@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Programs | BITBYBIT</title>
+
+    <link rel="stylesheet" href="/styles.css">
+
+    <style>
+
+        /* =====================================================
+           PROGRAMS PAGE
+        ===================================================== */
+
+        .programs-page {
+            min-height: 100vh;
+            padding: 150px 7% 100px;
+        }
+
+        .programs-container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .programs-heading {
+            margin-bottom: 70px;
+        }
+
+        .eyebrow {
+            color: #19d9ff;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .programs-heading h1 {
+            font-size: clamp(48px, 7vw, 88px);
+            line-height: 0.95;
+            margin: 0 0 25px;
+            color: #f5f7fb;
+        }
+
+        .programs-heading h1 span {
+            color: #19d9ff;
+        }
+
+        .programs-heading p {
+            max-width: 900px;
+            color: #929daf;
+            font-size: 20px;
+            line-height: 1.7;
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           PROGRAM GRID
+        ===================================================== */
+
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+
+        /* =====================================================
+           PROGRAM CARD
+        ===================================================== */
+
+        .program-card {
+            min-height: 400px;
+
+            display: flex;
+            flex-direction: column;
+
+            padding: 30px;
+
+            border: 1px solid rgba(255, 255, 255, 0.1);
+
+            border-radius: 20px;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(255, 255, 255, 0.035),
+                    rgba(255, 255, 255, 0.012)
+                );
+
+            transition:
+                transform 0.25s ease,
+                border-color 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+
+            border-color: rgba(25, 217, 255, 0.35);
+
+            box-shadow:
+                0 15px 50px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* =====================================================
+           CARD TOP
+        ===================================================== */
+
+        .program-top {
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            margin-bottom: 45px;
+        }
+
+        .program-number {
+            color: #19d9ff;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .program-duration {
+            color: #929daf;
+            font-size: 15px;
+        }
+
+
+        /* =====================================================
+           CARD CONTENT
+        ===================================================== */
+
+        .program-card h2 {
+            color: #f5f7fb;
+
+            font-size: 28px;
+            line-height: 1.15;
+
+            margin: 0 0 20px;
+        }
+
+        .program-card p {
+            color: #929daf;
+
+            font-size: 16px;
+            line-height: 1.7;
+
+            margin: 0;
+        }
+
+
+        /* =====================================================
+           CARD BOTTOM
+        ===================================================== */
+
+        .program-bottom {
+            margin-top: auto;
+
+            padding-top: 25px;
+
+            border-top:
+                1px solid
+                rgba(255, 255, 255, 0.08);
+
+            display: flex;
+
+            justify-content: space-between;
+            align-items: center;
+
+            gap: 15px;
+        }
+
+        .program-fee {
+            color: #f5f7fb;
+
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+
+        /* =====================================================
+           VIEW PROGRAM LINK
+
+           IMPORTANT:
+           This class is intentionally NOT:
+           .view-program
+
+           This prevents script.js from intercepting it.
+        ===================================================== */
+
+        .program-details-link {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            color: #19d9ff;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 700;
+
+            white-space: nowrap;
+
+            cursor: pointer;
+
+            position: relative;
+
+            z-index: 10;
+
+            padding: 8px 0;
+
+            transition:
+                color 0.2s ease,
+                transform 0.2s ease;
+        }
+
+        .program-details-link:hover {
+
+            color: #ffffff;
+
+            text-decoration: none;
+
+            transform: translateX(3px);
+        }
+
+        .program-details-link:focus-visible {
+
+            outline: 2px solid #19d9ff;
+
+            outline-offset: 5px;
+
+            border-radius: 4px;
+        }
+
+
+        /* =====================================================
+           LOADING / ERROR
+        ===================================================== */
+
+        .loading {
+            color: #929daf;
+
+            font-size: 18px;
+
+            padding: 50px 0;
+        }
+
+        .error {
+            color: #ff8d8d;
+
+            padding: 20px;
+
+            border:
+                1px solid
+                rgba(255, 80, 80, 0.3);
+
+            border-radius: 12px;
+        }
+
+
+        /* =====================================================
+           HEADER
+        ===================================================== */
+
+        header {
+            position: fixed;
+
+            top: 0;
+            left: 0;
+            right: 0;
+
+            z-index: 1000;
+
+            height: 96px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            padding: 0 3.5%;
+
+            background:
+                rgba(5, 10, 16, 0.92);
+
+            border-bottom:
+                1px solid
+                rgba(255, 255, 255, 0.06);
+
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        .logo a {
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            color: #ffffff;
+
+            text-decoration: none;
+        }
+
+        .logo-box {
+            width: 48px;
+            height: 48px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border:
+                1px solid
+                #19d9ff;
+
+            border-radius: 15px;
+
+            color: #19d9ff;
+
+            font-size: 28px;
+
+            font-weight: 800;
+        }
+
+        .logo strong {
+            display: block;
+
+            color: #f5f7fb;
+
+            font-size: 22px;
+
+            line-height: 1;
+        }
+
+        .logo strong span {
+            color: #19d9ff;
+        }
+
+        .logo small {
+            display: block;
+
+            margin-top: 5px;
+
+            color: #687486;
+
+            font-size: 8px;
+
+            letter-spacing: 1.5px;
+        }
+
+        nav {
+            display: flex;
+
+            align-items: center;
+
+            gap: 30px;
+        }
+
+        nav a {
+            color: #aeb8c8;
+
+            text-decoration: none;
+
+            font-size: 15px;
+
+            font-weight: 600;
+
+            transition:
+                color 0.2s ease;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #19d9ff;
+        }
+
+        nav a.apply-button {
+            padding: 14px 23px;
+
+            border:
+                1px solid
+                #19d9ff;
+
+            border-radius: 30px;
+
+            color: #19d9ff;
+        }
+
+        nav a.apply-button:hover {
+            background: #19d9ff;
+
+            color: #061018;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .program-grid {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+            }
+
+            nav {
+                gap: 18px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+        }
+
+
+        @media (max-width: 800px) {
+
+            header {
+                height: 80px;
+            }
+
+            nav {
+                display: none;
+            }
+
+            .programs-page {
+                padding-top: 120px;
+            }
+
+        }
+
+
+        @media (max-width: 650px) {
+
+            .programs-page {
+                padding:
+                    120px 5% 70px;
+            }
+
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .programs-heading p {
+                font-size: 17px;
+            }
+
+            .program-card {
+                min-height: 360px;
+            }
+
+            .program-card h2 {
+                font-size: 26px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header>
+
+        <div class="logo">
+
+            <a href="/index.html">
+
+                <span class="logo-box">
+                    B
+                </span>
+
+                <div>
+
+                    <strong>
+                        BIT<span>BY</span>BIT
+                    </strong>
+
+                    <small>
+                        FROM BITS TO BREAKTHROUGHS
+                    </small>
+
+                </div>
+
+            </a>
+
+        </div>
+
+
+        <nav>
+
+            <a href="/index.html">
+                Home
+            </a>
+
+            <a
+                href="/programs.html"
+                class="active"
+            >
+                Programs
+            </a>
+
+            <a href="/index.html#projects">
+                Projects
+            </a>
+
+            <a href="/index.html#how-it-works">
+                How It Works
+            </a>
+
+            <a href="/about.html">
+                About
+            </a>
+
+            <a href="/verify.html">
+                Verify Certificate
+            </a>
+
+            <a
+                href="/apply.html"
+                class="apply-button"
+            >
+                Apply Now
+            </a>
+
+        </nav>
+
+    </header>
+
+
+    <!-- =====================================================
+         PROGRAMS
+    ====================================================== -->
+
+    <main class="programs-page">
+
+        <div class="programs-container">
+
+
+            <section class="programs-heading">
+
+                <div class="eyebrow">
+                    LEARN • BUILD • DEMONSTRATE
+                </div>
+
+                <h1>
+                    Build the
+                    <span>Skills.</span>
+                </h1>
+
+                <p>
+                    Project-first programs across
+                    Embedded Systems, VLSI &amp; FPGA,
+                    IoT and Software Development.
+                </p>
+
+            </section>
+
+
+            <section id="programGrid">
+
+                <div class="loading">
+                    Loading programs...
+                </div>
+
+            </section>
+
+
+        </div>
+
+    </main>
+
+
+    <!-- =====================================================
+         PROGRAM JAVASCRIPT
+    ====================================================== -->
+
+    <script>
+
+        const grid =
+            document.getElementById("programGrid");
+
+
+        /* =====================================================
+           HTML ESCAPE
+        ===================================================== */
+
+        function escapeHtml(value) {
+
+            return String(value ?? "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+
+        }
+
+
+        /* =====================================================
+           FORMAT FEE
+        ===================================================== */
+
+        function formatFee(paise) {
+
+            const amount =
+                Number(paise || 0);
+
+            if (amount <= 0) {
+                return "Free";
+            }
+
+            return `₹${(
+                amount / 100
+            ).toLocaleString("en-IN")}`;
+
+        }
+
+
+        /* =====================================================
+           LOAD PROGRAMS
+        ===================================================== */
+
+        async function loadPrograms() {
+
+            try {
+
+                const response =
+                    await fetch("/api/programs");
+
+
+                const programs =
+                    await response.json();
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        programs.error ||
+                        "Unable to load programs."
+                    );
+
+                }
+
+
+                if (
+                    !Array.isArray(programs) ||
+                    programs.length === 0
+                ) {
+
+                    grid.innerHTML = `
+                        <div class="error">
+                            No programs are currently available.
+                        </div>
+                    `;
+
+                    return;
+
+                }
+
+
+                grid.innerHTML = `
+
+                    <div class="program-grid">
+
+                        ${programs.map(
+                            (program, index) => {
+
+                                const slug =
+                                    String(
+                                        program.slug ?? ""
+                                    ).trim();
+
+                                return `
+
+                                    <article
+                                        class="program-card"
+                                    >
+
+                                        <div
+                                            class="program-top"
+                                        >
+
+                                            <span
+                                                class="program-number"
+                                            >
+                                                ${String(index + 1)
+                                                    .padStart(2, "0")}
+                                            </span>
+
+                                            <span
+                                                class="program-duration"
+                                            >
+                                                ${escapeHtml(
+                                                    program.duration_weeks
+                                                )}
+                                                weeks
+                                            </span>
+
+                                        </div>
+
+
+                                        <h2>
+                                            ${escapeHtml(
+                                                program.name
+                                            )}
+                                        </h2>
+
+
+                                        <p>
+                                            ${escapeHtml(
+                                                program.description
+                                            )}
+                                        </p>
+
+
+                                        <div
+                                            class="program-bottom"
+                                        >
+
+                                            <span
+                                                class="program-fee"
+                                            >
+                                                ${formatFee(
+                                                    program.fee_paise
+                                                )}
+                                            </span>
+
+
+                                            <!--
+                                                IMPORTANT:
+                                                Do NOT change this class
+                                                back to .view-program.
+                                            -->
+
+                                            <a
+                                                class="program-details-link"
+                                                href="/program.html?slug=${encodeURIComponent(slug)}"
+                                                aria-label="View ${escapeHtml(program.name)} program"
+                                            >
+                                                View Program →
+                                            </a>
+
+                                        </div>
+
+                                    </article>
+
+                                `;
+
+                            }
+                        ).join("")}
+
+                    </div>
+
+                `;
+
+            } catch (error) {
+
+                console.error(
+                    "Programs loading error:",
+                    error
+                );
+
+
+                grid.innerHTML = `
+
+                    <div class="error">
+
+                        Unable to load programs.
+
+                        <br><br>
+
+                        ${escapeHtml(
+                            error.message
+                        )}
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           START
+        ===================================================== */
+
+        loadPrograms();
+
+    </script>
+
+
+</body>
+
+</html>
